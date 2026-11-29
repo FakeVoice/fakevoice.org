@@ -1101,7 +1101,7 @@ function wireFeedback() {
 
 /* ---- Comparison clips (reveal screen) -----------------------------------------------
    Shown only while the server says clips exist. Deleted when the visitor presses Delete,
-   leaves the screen (Finish), or the page is hidden or closed; the server sweeps them
+   leaves the screen (Finish), or closes the page; the server sweeps them
    within 10 minutes anyway. "Deleted" is only shown after the server confirmed it. */
 let player = null;
 function stopClip() {
@@ -1148,8 +1148,11 @@ function leaveReveal(beacon) {
   backend.deleteClips(state.session.id, !!beacon).catch(() => {});
   stopListening();
 }
-addEventListener("pagehide", () => { if (state.screen === "reveal") leaveReveal(true); });
-document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden" && state.screen === "reveal") { leaveReveal(true); renderClips(); } });
+/* Closing the page deletes them. Switching apps does not: on a phone the page is hidden and
+   shown again around the end of the callback (prod log, 2026-11-29: deleted 8 s after the
+   reveal). A page kept for Back/Forward (persisted) keeps them too; the server deletes every
+   clip within 10 minutes anyway. */
+addEventListener("pagehide", e => { if (state.screen === "reveal" && !e.persisted) leaveReveal(true); });
 
 function selectNumber() {
   const r = document.createRange(); r.selectNodeContents(document.getElementById("num"));
