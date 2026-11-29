@@ -84,9 +84,11 @@ footer.foot { padding-block: 56px 8px; }
 footer.foot nav.links { flex-wrap: wrap; gap: 8px 20px; align-items: center; }
 footer.foot nav.links a.icon { display: inline-flex; padding: 2px; }
 footer.foot nav.links a.icon svg { width: 18px; height: 18px; }
-footer.foot .built { color: var(--muted); margin-bottom: 14px; }
-footer.foot .built a { color: var(--muted); text-underline-offset: 3px; }
-footer.foot .built a:hover, footer.foot .built a:focus-visible { color: var(--fg); }
+footer.foot .built { color: var(--muted); margin-bottom: 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+footer.foot .built a { color: var(--muted); text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+footer.foot .built img { width: 20px; height: 20px; border-radius: 5px; filter: grayscale(1); opacity: .75; transition: filter .2s, opacity .2s; }
+footer.foot .built a:hover, footer.foot .built a:focus-visible { color: var(--fg); text-decoration: underline; text-underline-offset: 3px; }
+footer.foot .built a:hover img, footer.foot .built a:focus-visible img { filter: none; opacity: 1; }
 body:not([data-screen="landing"]) .landing-only, body:not([data-screen="landing"]) footer.foot nav.links a.landing-only { display: none; }
 
 main { padding-block: clamp(32px, 9vh, 96px) 0; }
@@ -297,13 +299,17 @@ main.doc h1 { font-size: var(--step-3); }
 <main class="wrap" id="stage" aria-live="polite"></main>
 
 <footer class="foot wrap">
-  <!-- Landing only: credits. "Built with", not partners: there is no partnership. Plain names
-       until each vendor's logo rules are checked (none could be read on 2026-11-25). -->
-  <p class="built small landing-only">Built with
-    <a href="https://fish.audio" rel="noopener" target="_blank">Fish Audio</a>,
-    <a href="https://deepgram.com" rel="noopener" target="_blank">Deepgram</a>,
-    <a href="https://pipecat.ai" rel="noopener" target="_blank">Pipecat</a> and
-    <a href="https://www.twilio.com" rel="noopener" target="_blank">Twilio</a></p>
+  <!-- Landing only: credits. "Built with", not partners: there is no partnership. The marks are
+       each company's own GitHub org picture, unmodified (see web/assets/built-with/SOURCES.md);
+       greyed out here and shown in color on hover. The name is the link text, so the image is decorative. -->
+  <div class="built small landing-only"><span>Built with</span>
+    <a href="https://fish.audio" rel="noopener" target="_blank"><img src="/assets/built-with/fishaudio.png" alt="" width="20" height="20" loading="lazy">Fish Audio</a>
+    <a href="https://deepgram.com" rel="noopener" target="_blank"><img src="/assets/built-with/deepgram.jpg" alt="" width="20" height="20" loading="lazy">Deepgram</a>
+    <a href="https://pipecat.ai" rel="noopener" target="_blank"><img src="/assets/built-with/pipecat.png" alt="" width="20" height="20" loading="lazy">Pipecat</a>
+    <a href="https://www.twilio.com" rel="noopener" target="_blank"><img src="/assets/built-with/twilio.png" alt="" width="20" height="20" loading="lazy">Twilio</a>
+    <a href="https://www.cloudflare.com" rel="noopener" target="_blank"><img src="/assets/built-with/cloudflare.jpg" alt="" width="20" height="20" loading="lazy">Cloudflare</a>
+    <a href="https://fly.io" rel="noopener" target="_blank"><img src="/assets/built-with/flyio.png" alt="" width="20" height="20" loading="lazy">Fly.io</a>
+  </div>
   <nav class="links" aria-label="Policies and accounts">
     <a href="/privacy" data-panel="privacy">Privacy</a>
     <a href="/terms" data-panel="terms">Terms</a>
@@ -692,7 +698,8 @@ const STATES = ["waiting_for_call", "call_connected", "call_in_progress", "call_
 const LiveBackend = {
   async createSession() {
     const r = await fetch(API + "/api/sessions", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(FROM ? { ...CONSENT, from: FROM } : CONSENT) });
-    if (!r.ok) throw new Error("HTTP " + r.status);
+    /* 503 {error:"busy", retry_after}: every line is in use. Not the visitor's connection. */
+    if (!r.ok) { const err = new Error("HTTP " + r.status); err.status = r.status; throw err; }
     const j = await r.json();
     return { id: j.id, code: fmtCode(j.code), phone: j.phone, expiresAt: typeof j.expires_at === "number" ? j.expires_at * 1000 : Date.parse(j.expires_at) };
   },
@@ -866,7 +873,9 @@ function wire(screen) {
         state.session = await backend.createSession(); state.deletion = "deleting"; state.feedback = null; state.rating = null; state.clips = undefined; state.clipsGone = false;
         show("call"); listen();
       } catch (e) {
-        hint.textContent = "We couldn't start a session. Check your connection and try again.";
+        hint.textContent = e && e.status === 503
+          ? "FakeVoice is busy right now. Please try again in a couple of minutes."
+          : "We couldn't start a session. Check your connection and try again.";
       } finally { delete go.dataset.busy; }
     });
   }

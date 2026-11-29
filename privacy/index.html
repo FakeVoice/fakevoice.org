@@ -83,9 +83,11 @@ footer.foot { padding-block: 56px 8px; }
 footer.foot nav.links { flex-wrap: wrap; gap: 8px 20px; align-items: center; }
 footer.foot nav.links a.icon { display: inline-flex; padding: 2px; }
 footer.foot nav.links a.icon svg { width: 18px; height: 18px; }
-footer.foot .built { color: var(--muted); margin-bottom: 14px; }
-footer.foot .built a { color: var(--muted); text-underline-offset: 3px; }
-footer.foot .built a:hover, footer.foot .built a:focus-visible { color: var(--fg); }
+footer.foot .built { color: var(--muted); margin-bottom: 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+footer.foot .built a { color: var(--muted); text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+footer.foot .built img { width: 20px; height: 20px; border-radius: 5px; filter: grayscale(1); opacity: .75; transition: filter .2s, opacity .2s; }
+footer.foot .built a:hover, footer.foot .built a:focus-visible { color: var(--fg); text-decoration: underline; text-underline-offset: 3px; }
+footer.foot .built a:hover img, footer.foot .built a:focus-visible img { filter: none; opacity: 1; }
 body:not([data-screen="landing"]) .landing-only, body:not([data-screen="landing"]) footer.foot nav.links a.landing-only { display: none; }
 
 main { padding-block: clamp(32px, 9vh, 96px) 0; }
