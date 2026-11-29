@@ -31,6 +31,8 @@
 <style>
 /* Layout: one narrow left-aligned column, one action per screen. The page goes dark
    and sparse while the user waits for the callback, then returns to calm for the lesson. */
+/* The hidden attribute always wins over a component's own display (.deletion, .compare…). */
+[hidden] { display: none !important; }
 :root {
   --bg: #F5F6F9;        /* cool off-white, biased toward the brand navy */
   --fg: #101A2E;        /* brand base navy */
@@ -194,6 +196,10 @@ hr.sep { border: 0; border-top: 1px solid var(--line); margin: 8px 0; width: 100
 /* Reveal: your voice next to the AI copy. White = the real voice, amber = the copy (brand rule). */
 .compare { display: grid; gap: 14px; padding: 20px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
 .compare .actions { padding-top: 0; }
+.stat { margin: 0; padding: 4px 0 4px 18px; border-left: 3px solid var(--clone); display: grid; gap: 6px; }
+.stat .big { font: 800 var(--step-3)/1.05 var(--display); font-stretch: 108%; color: var(--clone); }
+.stat p { margin: 0; }
+.stat .src a { color: inherit; }
 .plays { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 @media (max-width: 520px) { .plays { grid-template-columns: 1fr; } }
 .play { appearance: none; display: flex; align-items: center; gap: 12px; text-align: left; cursor: pointer; min-height: 64px;
@@ -260,6 +266,8 @@ hr.sep { border: 0; border-top: 1px solid var(--line); margin: 8px 0; width: 100
 .ghost.social { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; }
 .ghost.social svg { width: 18px; height: 18px; }
 .ig-hint { padding: 12px 14px; border-left: 3px solid var(--clone); background: var(--surface); border-radius: 0 6px 6px 0; max-width: 34em; }
+ol.ig-hint { margin: 0; padding-left: 2.4em; display: grid; gap: 4px; }
+ol.ig-hint.one { list-style: none; padding-left: 14px; }
 
 /* Info panels (About / Safety) */
 .panel { position: fixed; inset: 0; background: var(--bg); overflow-y: auto; padding-inline: 20px; padding-block: calc(env(safe-area-inset-top, 0px) + 20px) 96px; z-index: 5; }
@@ -580,6 +588,11 @@ main.doc h1 { font-size: var(--step-3); }
       <span class="dot"></span>
       <div><strong>Comparison clips deleted.</strong><span class="muted small">Your recording and the AI voice can no longer be played.</span></div>
     </div>
+    <figure class="stat" aria-labelledby="stat-cap">
+      <span class="big">$3.5 billion</span>
+      <p id="stat-cap">reported lost to imposter scams in the U.S. in 2025, according to the Federal Trade Commission. You can help stop this by sharing this experience.</p>
+      <p class="small muted src">Losses people reported to the FTC. Imposter scams by any contact method, not only phone calls, and most scams are never reported. Source: <a href="https://www.ftc.gov/news-events/news/press-releases/2026/06/ftc-data-show-people-reported-losing-3-point-5-billion-imposter-scams-2025" target="_blank" rel="noopener">FTC, June 15, 2026</a>.</p>
+    </figure>
     <hr class="sep">
     <h2 style="font-size:var(--step-2)">If a call feels wrong:</h2>
     <ol class="steps">
@@ -628,6 +641,9 @@ main.doc h1 { font-size: var(--step-3); }
         <span class="hint" id="fb-hint" role="status"></span>
       </div>
     </form>
+    <hr class="sep">
+    <h2 style="font-size:var(--step-2)">Help stop this by sharing it.</h2>
+    <p class="muted">People in the U.S. reported losing $3.5 billion to imposter scams in 2025 (<a style="color:inherit" href="https://www.ftc.gov/news-events/news/press-releases/2026/06/ftc-data-show-people-reported-losing-3-point-5-billion-imposter-scams-2025" target="_blank" rel="noopener">FTC</a>). Send it to one person today.</p>
     <section class="share" data-share="family" aria-labelledby="share-family-h">
       <span class="label">Pass it on</span>
       <h3 id="share-family-h">Warn your family.</h3>
@@ -652,8 +668,7 @@ main.doc h1 { font-size: var(--step-3); }
         <a class="ghost" data-wa href="#" target="_blank" rel="noopener">WhatsApp</a>
         <button class="ghost" type="button" data-copy>Copy message</button>
       </div>
-      <p class="small muted">Instagram Story: pick Instagram, then Story. We copy the link for you to paste into a Link sticker.</p>
-      <p class="small ig-hint" data-ig-hint hidden role="status"></p>
+      <ol class="small ig-hint" data-ig-hint hidden role="status"></ol>
     </section>
     <div class="actions">
       <button class="ghost" type="button" data-panel="safety">How your voice was handled</button>
@@ -916,7 +931,7 @@ const SHARES = {
     from: "family", copied: "Copied",
   },
   friend: {
-    text: "I just tried FakeVoice. It takes about 2 minutes. Don't look anything up first.",
+    text: "I just tried FakeVoice. It takes about 2 minutes. You should try it too, then pass it on to the people around you.",
     from: "friend", copied: "Copied",
   },
 };
@@ -934,21 +949,25 @@ function loadStory() {
    save the image instead. */
 function shareStory(btn, hint) {
   const link = SHARE_URL + "?from=story";
-  const say = t => { hint.textContent = t; hint.hidden = false; };
+  /* One line, or numbered steps. */
+  const say = (...steps) => {
+    hint.replaceChildren(...steps.map(t => { const li = document.createElement("li"); li.textContent = t; return li; }));
+    hint.classList.toggle("one", steps.length === 1); hint.hidden = false;
+  };
   try { navigator.clipboard.writeText(link).catch(() => {}); } catch (e) {}
   if (/Instagram/.test(navigator.userAgent)) {
     say("Open fakevoice.org in Safari or Chrome to share the story image. Instagram's own browser can't hand images to Instagram.");
     return;
   }
   if (storyFile && navigator.canShare && navigator.canShare({ files: [storyFile] })) {
-    say("Choose Instagram, then Story. The link is copied: tap the sticker icon, add a Link sticker and paste it.");
+    say("Choose Instagram, then Story.", "Tap the sticker icon, choose Link and paste. We copied the link for you.", "Tap Your story to post.");
     navigator.share({ files: [storyFile] }).catch(() => {});
     return;
   }
   const a = document.createElement("a");
   a.href = storyFile ? URL.createObjectURL(storyFile) : STORY_IMG; a.download = "fakevoice-story.png";
   document.body.append(a); a.click(); a.remove();
-  say("The story image is saved. Post it to your Instagram story, then add a Link sticker with " + link + " (already copied).");
+  say("The story image is saved. Open Instagram and add it to your story.", "Tap the sticker icon, choose Link and paste " + link + " (already copied).", "Tap Your story to post.");
 }
 function wireShare() {
   stage.querySelectorAll("[data-share]").forEach(box => {

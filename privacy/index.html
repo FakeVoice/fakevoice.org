@@ -30,6 +30,8 @@
 <style>
 /* Layout: one narrow left-aligned column, one action per screen. The page goes dark
    and sparse while the user waits for the callback, then returns to calm for the lesson. */
+/* The hidden attribute always wins over a component's own display (.deletion, .compare…). */
+[hidden] { display: none !important; }
 :root {
   --bg: #F5F6F9;        /* cool off-white, biased toward the brand navy */
   --fg: #101A2E;        /* brand base navy */
@@ -193,6 +195,10 @@ hr.sep { border: 0; border-top: 1px solid var(--line); margin: 8px 0; width: 100
 /* Reveal: your voice next to the AI copy. White = the real voice, amber = the copy (brand rule). */
 .compare { display: grid; gap: 14px; padding: 20px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
 .compare .actions { padding-top: 0; }
+.stat { margin: 0; padding: 4px 0 4px 18px; border-left: 3px solid var(--clone); display: grid; gap: 6px; }
+.stat .big { font: 800 var(--step-3)/1.05 var(--display); font-stretch: 108%; color: var(--clone); }
+.stat p { margin: 0; }
+.stat .src a { color: inherit; }
 .plays { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 @media (max-width: 520px) { .plays { grid-template-columns: 1fr; } }
 .play { appearance: none; display: flex; align-items: center; gap: 12px; text-align: left; cursor: pointer; min-height: 64px;
@@ -259,6 +265,8 @@ hr.sep { border: 0; border-top: 1px solid var(--line); margin: 8px 0; width: 100
 .ghost.social { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; }
 .ghost.social svg { width: 18px; height: 18px; }
 .ig-hint { padding: 12px 14px; border-left: 3px solid var(--clone); background: var(--surface); border-radius: 0 6px 6px 0; max-width: 34em; }
+ol.ig-hint { margin: 0; padding-left: 2.4em; display: grid; gap: 4px; }
+ol.ig-hint.one { list-style: none; padding-left: 14px; }
 
 /* Info panels (About / Safety) */
 .panel { position: fixed; inset: 0; background: var(--bg); overflow-y: auto; padding-inline: 20px; padding-block: calc(env(safe-area-inset-top, 0px) + 20px) 96px; z-index: 5; }
