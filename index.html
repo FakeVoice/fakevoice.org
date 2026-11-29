@@ -663,7 +663,7 @@ main.doc h1 { font-size: var(--step-3); }
      GET  /api/sessions/:id/events      -> SSE, event name = state, data = snapshot
    Anywhere else (e.g. the claude.ai preview) the page runs in demo mode and the
    prototype bar stands in for the phone system. The server's state is authoritative. */
-const API = "https://voice.fakevoice.org";
+const API = "https://api.fakevoice.org";
 /* Must match the consent text on screen (fakevoice/docs/legal/consent-screen.md); bump together. */
 const CONSENT = { consent: true, age_13_or_older: true, not_in_illinois: true, consent_version: "2026-11-25" };
 const LIVE = /^(localhost|127\.0\.0\.1|(www\.)?fakevoice\.org)$/.test(location.hostname) && !/demo/.test(location.hash);
