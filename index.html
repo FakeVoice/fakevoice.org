@@ -265,6 +265,10 @@ hr.sep { border: 0; border-top: 1px solid var(--line); margin: 8px 0; width: 100
 @media (pointer: coarse) { .share .sms { display: inline-flex; } }
 .ghost.social { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; }
 .ghost.social svg { width: 18px; height: 18px; }
+/* The one obvious share button: Instagram Story on phones, X on computers. */
+.share .ig, .share .xpost { font-weight: 600; }
+@media (pointer: coarse) { .share .ig { background: var(--accent); color: var(--on-accent); border-color: var(--accent); order: -1; } }
+@media (pointer: fine) { .share .xpost { background: var(--accent); color: var(--on-accent); border-color: var(--accent); order: -1; } }
 .ig-hint { padding: 12px 14px; border-left: 3px solid var(--clone); background: var(--surface); border-radius: 0 6px 6px 0; max-width: 34em; }
 ol.ig-hint { margin: 0; padding-left: 2.4em; display: grid; gap: 4px; }
 ol.ig-hint.one { list-style: none; padding-left: 14px; }
@@ -605,7 +609,7 @@ main.doc h1 { font-size: var(--step-3); }
       <span class="dot pulse"></span>
       <div><strong>Deleting your temporary voice data…</strong><span class="muted small">This page will confirm once it is done.</span></div>
     </div>
-    <div class="actions"><button class="btn" type="button" data-go="done">Finish</button></div>
+    <div class="actions"><button class="btn" type="button" data-go="done">Continue</button></div>
   </section>
 </template>
 
@@ -627,6 +631,37 @@ main.doc h1 { font-size: var(--step-3); }
       </fieldset>
       <span class="hint" id="rating-hint" role="status"></span>
     </section>
+    <hr class="sep">
+    <h2 style="font-size:var(--step-2)">Help stop this by sharing it.</h2>
+    <p class="muted">People in the U.S. reported losing $3.5 billion to imposter scams in 2025 (<a style="color:inherit" href="https://www.ftc.gov/news-events/news/press-releases/2026/06/ftc-data-show-people-reported-losing-3-point-5-billion-imposter-scams-2025" target="_blank" rel="noopener">FTC</a>). Send it to one person today.</p>
+    <section class="share main" data-share="friend" aria-labelledby="share-friend-h">
+      <span class="label">Pass it on</span>
+      <h3 id="share-friend-h">Get a friend to try it.</h3>
+      <p class="muted">Don't tell them what happens. It works best as a surprise.</p>
+      <div class="actions">
+        <button class="ghost social ig" type="button" data-ig><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.3" fill="currentColor"/></svg>Instagram Story</button>
+        <a class="ghost social xpost" data-x href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>Post on X</a>
+        <button class="ghost" type="button" data-native hidden>More…</button>
+        <a class="ghost sms" data-sms href="#">Messages</a>
+        <a class="ghost" data-wa href="#" target="_blank" rel="noopener">WhatsApp</a>
+        <button class="ghost" type="button" data-copy>Copy message</button>
+      </div>
+      <ol class="small ig-hint" data-ig-hint hidden role="status"></ol>
+      <p class="small muted">The message we send with the other buttons:</p>
+      <p class="msg" data-msg></p>
+    </section>
+    <section class="share" data-share="family" aria-labelledby="share-family-h">
+      <h3 id="share-family-h">Warn your family.</h3>
+      <p class="muted">These calls usually target parents and grandparents. Send them one simple rule before anyone calls them.</p>
+      <p class="msg" data-msg></p>
+      <div class="actions">
+        <button class="btn" type="button" data-native hidden>Send to family</button>
+        <a class="ghost sms" data-sms href="#">Messages</a>
+        <a class="ghost" data-wa href="#" target="_blank" rel="noopener">WhatsApp</a>
+        <button class="ghost" type="button" data-copy>Copy message</button>
+      </div>
+    </section>
+    <hr class="sep">
     <form class="feedback" id="feedback" novalidate>
       <div class="field">
         <label for="fb-text">Anything you'd like to tell us?</label>
@@ -641,35 +676,6 @@ main.doc h1 { font-size: var(--step-3); }
         <span class="hint" id="fb-hint" role="status"></span>
       </div>
     </form>
-    <hr class="sep">
-    <h2 style="font-size:var(--step-2)">Help stop this by sharing it.</h2>
-    <p class="muted">People in the U.S. reported losing $3.5 billion to imposter scams in 2025 (<a style="color:inherit" href="https://www.ftc.gov/news-events/news/press-releases/2026/06/ftc-data-show-people-reported-losing-3-point-5-billion-imposter-scams-2025" target="_blank" rel="noopener">FTC</a>). Send it to one person today.</p>
-    <section class="share" data-share="family" aria-labelledby="share-family-h">
-      <span class="label">Pass it on</span>
-      <h3 id="share-family-h">Warn your family.</h3>
-      <p class="muted">These calls usually target parents and grandparents. Send them one simple rule before anyone calls them.</p>
-      <p class="msg" data-msg></p>
-      <div class="actions">
-        <button class="btn" type="button" data-native hidden>Send to family</button>
-        <a class="ghost sms" data-sms href="#">Messages</a>
-        <a class="ghost" data-wa href="#" target="_blank" rel="noopener">WhatsApp</a>
-        <button class="ghost" type="button" data-copy>Copy message</button>
-      </div>
-    </section>
-    <section class="share" data-share="friend" aria-labelledby="share-friend-h">
-      <h3 id="share-friend-h">Tell a friend about FakeVoice.</h3>
-      <p class="muted">Don't tell them what happens. It works best as a surprise.</p>
-      <p class="msg" data-msg></p>
-      <div class="actions">
-        <button class="btn" type="button" data-native hidden>Share</button>
-        <button class="ghost social" type="button" data-ig><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.3" fill="currentColor"/></svg>Instagram Story</button>
-        <a class="ghost social" data-x href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>Post on X</a>
-        <a class="ghost sms" data-sms href="#">Messages</a>
-        <a class="ghost" data-wa href="#" target="_blank" rel="noopener">WhatsApp</a>
-        <button class="ghost" type="button" data-copy>Copy message</button>
-      </div>
-      <ol class="small ig-hint" data-ig-hint hidden role="status"></ol>
-    </section>
     <div class="actions">
       <button class="ghost" type="button" data-panel="safety">How your voice was handled</button>
     </div>
@@ -1101,7 +1107,7 @@ function wireFeedback() {
 
 /* ---- Comparison clips (reveal screen) -----------------------------------------------
    Shown only while the server says clips exist. Deleted when the visitor presses Delete,
-   leaves the screen (Finish), or closes the page; the server sweeps them
+   leaves the screen (Continue), or closes the page; the server sweeps them
    within 10 minutes anyway. "Deleted" is only shown after the server confirmed it. */
 let player = null;
 function stopClip() {
