@@ -264,10 +264,10 @@ hr.sep { border: 0; border-top: 1px solid var(--line); margin: 8px 0; width: 100
 @media (pointer: coarse) { .share .sms { display: inline-flex; } }
 .ghost.social { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; }
 .ghost.social svg { width: 18px; height: 18px; }
-/* The one obvious share button: Instagram Story on phones, X on computers. */
+/* Friend card: Instagram Story first on phones, X first on computers. The family card holds the one primary button. */
 .share .ig, .share .xpost { font-weight: 600; }
-@media (pointer: coarse) { .share .ig { background: var(--accent); color: var(--on-accent); border-color: var(--accent); order: -1; } }
-@media (pointer: fine) { .share .xpost { background: var(--accent); color: var(--on-accent); border-color: var(--accent); order: -1; } }
+@media (pointer: coarse) { .share .ig { order: -1; } }
+@media (pointer: fine) { .share .xpost { order: -1; } }
 .ig-hint { padding: 12px 14px; border-left: 3px solid var(--clone); background: var(--surface); border-radius: 0 6px 6px 0; max-width: 34em; }
 ol.ig-hint { margin: 0; padding-left: 2.4em; display: grid; gap: 4px; }
 ol.ig-hint.one { list-style: none; padding-left: 14px; }

@@ -265,10 +265,10 @@ hr.sep { border: 0; border-top: 1px solid var(--line); margin: 8px 0; width: 100
 @media (pointer: coarse) { .share .sms { display: inline-flex; } }
 .ghost.social { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; }
 .ghost.social svg { width: 18px; height: 18px; }
-/* The one obvious share button: Instagram Story on phones, X on computers. */
+/* Friend card: Instagram Story first on phones, X first on computers. The family card holds the one primary button. */
 .share .ig, .share .xpost { font-weight: 600; }
-@media (pointer: coarse) { .share .ig { background: var(--accent); color: var(--on-accent); border-color: var(--accent); order: -1; } }
-@media (pointer: fine) { .share .xpost { background: var(--accent); color: var(--on-accent); border-color: var(--accent); order: -1; } }
+@media (pointer: coarse) { .share .ig { order: -1; } }
+@media (pointer: fine) { .share .xpost { order: -1; } }
 .ig-hint { padding: 12px 14px; border-left: 3px solid var(--clone); background: var(--surface); border-radius: 0 6px 6px 0; max-width: 34em; }
 ol.ig-hint { margin: 0; padding-left: 2.4em; display: grid; gap: 4px; }
 ol.ig-hint.one { list-style: none; padding-left: 14px; }
@@ -637,8 +637,19 @@ main.doc h1 { font-size: var(--step-3); }
     <hr class="sep">
     <h2 style="font-size:var(--step-2)">Help stop this by sharing it.</h2>
     <p class="muted">People in the U.S. reported losing $3.5 billion to imposter scams in 2025 (<a style="color:inherit" href="https://www.ftc.gov/news-events/news/press-releases/2026/06/ftc-data-show-people-reported-losing-3-point-5-billion-imposter-scams-2025" target="_blank" rel="noopener">FTC</a>). Send it to one person today.</p>
-    <section class="share main" data-share="friend" aria-labelledby="share-friend-h">
+    <section class="share main" data-share="family" aria-labelledby="share-family-h">
       <span class="label">Pass it on</span>
+      <h3 id="share-family-h">Send this to your parents.</h3>
+      <p class="muted">These calls usually target parents and grandparents. Send them one simple rule before anyone calls them.</p>
+      <p class="msg" data-msg></p>
+      <div class="actions">
+        <button class="btn" type="button" data-native hidden>Send to my parents</button>
+        <a class="ghost sms" data-sms href="#">Messages</a>
+        <a class="ghost" data-wa href="#" target="_blank" rel="noopener">WhatsApp</a>
+        <button class="ghost" type="button" data-copy>Copy message</button>
+      </div>
+    </section>
+    <section class="share" data-share="friend" aria-labelledby="share-friend-h">
       <h3 id="share-friend-h">Get a friend to try it.</h3>
       <p class="muted">Don't tell them what happens. It works best as a surprise.</p>
       <div class="actions">
@@ -652,17 +663,6 @@ main.doc h1 { font-size: var(--step-3); }
       <ol class="small ig-hint" data-ig-hint hidden role="status"></ol>
       <p class="small muted">The message we send with the other buttons:</p>
       <p class="msg" data-msg></p>
-    </section>
-    <section class="share" data-share="family" aria-labelledby="share-family-h">
-      <h3 id="share-family-h">Warn your family.</h3>
-      <p class="muted">These calls usually target parents and grandparents. Send them one simple rule before anyone calls them.</p>
-      <p class="msg" data-msg></p>
-      <div class="actions">
-        <button class="btn" type="button" data-native hidden>Send to family</button>
-        <a class="ghost sms" data-sms href="#">Messages</a>
-        <a class="ghost" data-wa href="#" target="_blank" rel="noopener">WhatsApp</a>
-        <button class="ghost" type="button" data-copy>Copy message</button>
-      </div>
     </section>
     <hr class="sep">
     <form class="feedback" id="feedback" novalidate>
@@ -991,6 +991,8 @@ function wireShare() {
     const ig = box.querySelector("[data-ig]");
     if (ig) { loadStory(); ig.addEventListener("click", () => shareStory(ig, box.querySelector("[data-ig-hint]"))); }
     const native = box.querySelector("[data-native]");
+    /* No share sheet (most computers): Copy becomes the family card's main button. */
+    if (!navigator.share && box.dataset.share === "family") box.querySelector("[data-copy]").className = "btn";
     if (navigator.share) {
       native.hidden = false;
       native.addEventListener("click", () => {
