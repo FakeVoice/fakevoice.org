@@ -361,7 +361,7 @@ main.doc h1 { font-size: var(--step-3); }
     <header class="top"><span class="brand">FakeVoice</span><button class="ghost" type="button" data-close>Close</button></header>
     <!-- legal:privacy -->
     <h2>Privacy Policy</h2>
-    <p class="updated">Last updated: November 30, 2026</p>
+    <p class="updated">Last updated: December 1, 2026</p>
     <p>FakeVoice runs fakevoice.org and the FakeVoice phone experience. This policy explains what we collect, why, how long we keep it, and who processes it for us.</p>
     <h3>Who can use FakeVoice</h3>
     <p>FakeVoice is for people 13 and older. We do not knowingly collect information from children under 13. If you are under 18, a parent or guardian should know you are using it. FakeVoice is not available to people in Illinois.</p>
@@ -379,7 +379,7 @@ main.doc h1 { font-size: var(--step-3); }
         <tr><td>Basic website logs from our hosting providers</td><td>Security and reliability</td><td>As set by those providers</td></tr>
       </tbody>
     </table></div>
-    <p>We do not sell or share your information for advertising, we do not use it to train AI models, and we do not let anyone download your recording or voice copy. Your voice copy is never used to call anyone except you, once, in the callback you asked for.</p>
+    <p>We do not sell or share your information for advertising, we do not use it to train AI models ourselves, and we do not let anyone download your recording or voice copy. Your voice copy is never used to call anyone except you, once, in the callback you asked for.</p>
     <p>We do not keep transcripts of your call. During the call, speech is converted to text in real time so the AI can respond; that text is not stored by us.</p>
     <h3>Service providers</h3>
     <p>We use these providers only to run the experience:</p>
@@ -392,6 +392,7 @@ main.doc h1 { font-size: var(--step-3); }
       <li>Cloudflare (website network, session status and anonymous usage statistics)</li>
       <li>GitHub (website hosting)</li>
     </ul>
+    <p>Each provider handles what it receives under its own terms. In particular, Fish Audio's terms allow it to use content sent to its service to improve its AI and don't say how long it keeps the audio used to make a voice copy, and OpenAI may keep request data for up to 30 days for abuse monitoring. Deepgram may also use audio to improve its models unless we opt out, which we are switching on. We will update this page as this changes.</p>
     <h3>Your choices</h3>
     <ul>
       <li>Don't check the consent boxes, and nothing is recorded.</li>
@@ -457,8 +458,8 @@ main.doc h1 { font-size: var(--step-3); }
       <ul>
         <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="2.2"/></svg><span><strong>Deleted within minutes.</strong> Your recording and the AI copy are erased soon after the call, never kept longer than 10 minutes, and the page shows you when they're gone.</span></li>
         <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="2.2"/></svg><span><strong>Only you get a call.</strong> We only ever call back the number that called us. You can't enter anyone else's number.</span></li>
-        <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="2.2"/></svg><span><strong>Nothing to download, nothing reused.</strong> No one can save the AI voice, and it's never used for anything else.</span></li>
-        <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="2.2"/></svg><span><strong>No account, no tracking cookies.</strong> We never sell your data or use it for ads, and never use your voice to train AI.</span></li>
+        <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="2.2"/></svg><span><strong>Nothing to download, nothing reused.</strong> No one can save the AI voice, and we never use it for anything else.</span></li>
+        <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="2.2"/></svg><span><strong>No account, no tracking cookies.</strong> We never sell your data or use it for ads.</span></li>
       </ul>
       <p class="small"><button type="button" class="inline" data-panel="safety">How your voice is handled</button> · <button type="button" class="inline" data-panel="privacy">Privacy Policy</button></p>
     </section>
@@ -473,7 +474,7 @@ main.doc h1 { font-size: var(--step-3); }
       <li>You call our number and answer a few everyday questions. <strong>The call is recorded.</strong></li>
       <li><strong>AI uses your recording to make a temporary copy of your voice.</strong></li>
       <li><strong>Shortly after, we call you back on the number you called from, using an AI-generated voice.</strong></li>
-      <li>The recording and the voice copy are <strong>deleted right after the callback</strong>, and never kept longer than 10 minutes. You can't download them, and they are never used to call anyone else or reused later.</li>
+      <li>The recording and the voice copy are <strong>deleted right after the callback</strong>, and never kept longer than 10 minutes. You can't download them, and we never use them to call anyone else or for anything else. Our providers handle the audio under their own terms (see the Privacy Policy).</li>
       <li>On the last screen you can play <strong>two short clips</strong> (a few seconds of your recording and a few seconds of the AI voice) to compare them. Only you can play them, and they are deleted when you leave that screen, and never kept longer than 10 minutes.</li>
     </ul>
     <p class="small muted">We keep a record that you agreed (time, this text's version, and the boxes below). It contains no recording and no phone number. See our <button type="button" class="inline" data-panel="privacy">Privacy Policy</button> and <button type="button" class="inline" data-panel="terms">Terms</button>.</p>
@@ -694,7 +695,7 @@ main.doc h1 { font-size: var(--step-3); }
    prototype bar stands in for the phone system. The server's state is authoritative. */
 const API = "https://api.fakevoice.org";
 /* Must match the consent text on screen (fakevoice/docs/legal/consent-screen.md); bump together. */
-const CONSENT = { consent: true, age_13_or_older: true, not_in_illinois: true, consent_version: "2026-11-25" };
+const CONSENT = { consent: true, age_13_or_older: true, not_in_illinois: true, consent_version: "2026-12-01" };
 const LIVE = /^(localhost|127\.0\.0\.1|(www\.)?fakevoice\.org)$/.test(location.hostname) && !/demo/.test(location.hash);
 /* Share-link tag (?from=family, ?from=friend). Counted once per page load that carries it,
    and kept in sessionStorage so the session it leads to can say which link it came from.
@@ -859,7 +860,7 @@ document.addEventListener("visibilitychange", () => { if (document.visibilitySta
 const DELETION_TEXT = {
   deleting: ["Deleting your temporary voice data…", "This page will confirm once it is done."],
   retrying: ["Still deleting your temporary voice data…", "This is taking longer than usual. The system keeps trying until it is gone."],
-  done: ["Your temporary voice data has been deleted.", "This voice cannot be accessed or reused."],
+  done: ["Your temporary voice data has been deleted.", "This voice copy can no longer be used."],
 };
 function renderDeletion() {
   const d = document.getElementById("deletion");
