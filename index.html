@@ -680,6 +680,7 @@ main.doc h1 { font-size: var(--step-3); }
       </div>
     </form>
     <div class="actions">
+      <button class="ghost" type="button" data-again>Try it again</button>
       <button class="ghost" type="button" data-panel="safety">How your voice was handled</button>
     </div>
   </section>
@@ -1215,6 +1216,8 @@ protoNext.addEventListener("click", () => { const p = pending(); if (p) apply(p.
 function restart() { if (state.screen === "reveal") leaveReveal(); stopListening(); state = fresh(); show("landing"); }
 document.getElementById("proto-reset").addEventListener("click", restart);
 document.getElementById("home").addEventListener("click", e => { e.preventDefault(); restart(); });
+/* "Try it again" on the last screen: a fresh session, straight to the consent screen. */
+stage.addEventListener("click", e => { if (e.target.closest("[data-again]")) { restart(); show("consent"); } });
 
 load();
 if (!state.deletion) state.deletion = "deleting";
